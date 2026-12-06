@@ -663,6 +663,10 @@ header h1{background-image:linear-gradient(100deg,#ffe3c2,#ff9a3d,#ffe9c9,#ffe3c
 .pl-svg{width:78px;flex:none;filter:drop-shadow(0 6px 6px rgba(140,60,10,.3))}
 .prop{transform-box:fill-box;transform-origin:center;animation:propspin .14s linear infinite}
 @keyframes propspin{50%{transform:scaleY(.15)}}
+/* entrada de autor: área invisível no canto inferior esquerdo */
+#authorLink{left:env(safe-area-inset-left,0px);bottom:env(safe-area-inset-bottom,0px);transform:none;width:72px;height:72px;
+  min-width:0;min-height:0;opacity:0;padding:0}
+#authorLink::before{display:none}
 </style>
 </head>
 <body>
@@ -1189,7 +1193,12 @@ $('open').onclick = unlock;
 $('pass').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
 
 /* ---------- Modo autor ---------- */
-$('authorLink').onclick = () => $('authModal').classList.remove('hidden');
+// Entrada de autor escondida: 3 toques seguidos no canto inferior esquerdo da tela inicial (área invisível)
+let atap = 0, atm;
+$('authorLink').onclick = () => {
+  atap++; clearTimeout(atm); atm = setTimeout(() => { atap = 0; }, 1200);
+  if (atap >= 3) { atap = 0; $('authModal').classList.remove('hidden'); }
+};
 $('authCancel').onclick = () => $('authModal').classList.add('hidden');
 $('authGo').onclick = async () => {
   $('authMsg').textContent = '';
