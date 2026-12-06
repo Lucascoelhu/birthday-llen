@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel · Ellen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17112b;--card:rgba(255,255,255,.06);--line:rgba(255,201,211,.18);--gold:#ffd9a0;--rose:#ff6b81;--txt:#f3ecfa;--muted:#a99cc2;
+  --hand:'Caveat',cursive;--serif:'Fraunces',Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden}
+body{margin:0;min-height:100vh;color:var(--txt);font-family:var(--serif);
+  background:radial-gradient(60vmax 60vmax at 90% -10%,rgba(106,75,216,.4),transparent 60%),
+             radial-gradient(60vmax 60vmax at -10% 110%,rgba(255,107,129,.25),transparent 60%),var(--bg);
+  padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto}
+.hidden{display:none!important}
+h1{font-family:var(--hand);font-size:2.3rem;margin:4px 0 0;color:var(--gold)}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;
+  box-shadow:0 14px 34px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+input[type=email],input[type=password]{width:100%;min-height:48px;margin:6px 0;padding:0 14px;border-radius:12px;font:inherit;font-size:1rem;
+  color:var(--txt);background:rgba(0,0,0,.25);border:1px solid var(--line)}
+input:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,107,129,.25)}
+.btn{min-height:46px;padding:0 20px;border:0;border-radius:999px;font:600 1rem var(--serif);color:#2a1630;cursor:pointer;
+  background:linear-gradient(135deg,#ff8aa0,#ff5f7a);box-shadow:0 8px 22px rgba(255,107,129,.35)}
+.btn.full{width:100%;margin-top:8px}
+.ghost{background:none;color:var(--muted);box-shadow:none;border:1px solid var(--line);min-height:40px;font-size:.85rem}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.tabs{display:flex;gap:8px;margin:8px 0 6px}
+.tab{flex:1;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 .95rem var(--serif);cursor:pointer}
+.tab.on{color:#2a1630;background:linear-gradient(135deg,#ffd9a0,#ffb36b);border-color:transparent}
+.msg{min-height:1.2em;font-size:.85rem;color:#ffb3c0;margin-top:6px}
+.err{background:rgba(255,107,129,.12);border:1px solid rgba(255,107,129,.5);border-radius:14px;padding:12px 14px;font-size:.85rem;margin:12px 0}
+/* músicas */
+.song .row{display:flex;align-items:center;gap:12px}
+.play{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--gold);font-size:1rem;cursor:pointer}
+.play.on{background:var(--rose);color:#fff}
+.song h3{margin:0;font-size:1.05rem;font-weight:600}
+.song small{color:var(--muted);font-size:.75rem;word-break:break-all}
+.vol{display:flex;align-items:center;gap:12px;margin-top:12px}
+.vol input{flex:1;accent-color:var(--rose);height:32px}
+.pct{width:3.2em;text-align:right;font-variant-numeric:tabular-nums;color:var(--gold)}
+.song .meta{display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:.75rem;color:var(--muted)}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.78rem;cursor:pointer;min-height:36px}
+.saved{color:#8be3b5;opacity:0;transition:opacity .4s}.saved.on{opacity:1}
+/* raspadas */
+.big{text-align:center}
+.big .n{font-family:var(--hand);font-size:4.4rem;line-height:1;color:var(--gold);text-shadow:0 0 24px rgba(255,201,120,.4)}
+.big .l{color:var(--muted);font-size:.9rem}
+.stats{display:flex;gap:10px;margin-top:12px}
+.stats div{flex:1;background:rgba(0,0,0,.2);border-radius:12px;padding:10px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;color:var(--txt);font-size:1.05rem;margin-top:2px}
+.log{list-style:none;margin:0;padding:0}
+.log li{padding:12px 0;border-top:1px solid var(--line)}
+.log li:first-child{border-top:0}
+.log .w{display:flex;justify-content:space-between;gap:8px;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.chip{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:#2a1630;background:var(--gold);border-radius:999px;padding:2px 10px}
+.log p{margin:0;font-style:italic;line-height:1.4}
+input[list],textarea{width:100%;margin:6px 0;padding:12px 14px;border-radius:12px;font:inherit;font-size:1rem;color:var(--txt);background:rgba(0,0,0,.25);border:1px solid var(--line)}
+textarea{resize:vertical;min-height:100px;line-height:1.4}
+input[list]:focus,textarea:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,107,129,.25)}
+.meta2{text-align:right;font-size:.75rem;color:var(--muted)}
+.ph{display:flex;gap:10px;align-items:flex-start}
+.ph .x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.ph p{margin:6px 0 4px;font-style:italic;line-height:1.4}.ph .u{font-size:.72rem;color:var(--muted)}
+#pBuiltin .ph{padding:8px 0;border-top:1px solid var(--line)}
+.cdrow{display:flex;gap:8px}
+.cdrow input,.cdrow select{min-height:46px;border-radius:12px;font:inherit;font-size:1rem;color:var(--txt);background:rgba(0,0,0,.25);border:1px solid var(--line);padding:0 12px}
+.cdrow input{flex:1;min-width:0}.cdrow select option{color:#222}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip2{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);font:inherit;font-size:.85rem;cursor:pointer}
+pre{white-space:pre-wrap;font-size:.75rem;background:rgba(0,0,0,.35);padding:12px;border-radius:10px;overflow:auto}
+details summary{cursor:pointer;color:var(--gold);min-height:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LOGIN (a mesma conta de autor do site) -->
+  <section id="login">
+    <h1>Painel da Ellen</h1>
+    <p class="sub">Entre com a conta de autor.</p>
+    <div class="card">
+      <input id="email" type="email" placeholder="e-mail" autocomplete="username">
+      <input id="pw" type="password" placeholder="senha" autocomplete="current-password">
+      <button class="btn full" id="go">Entrar</button>
+      <div class="msg" id="lmsg"></div>
+    </div>
+  </section>
+
+  <!-- PAINEL -->
+  <section id="panel" class="hidden">
+    <div class="top">
+      <div><h1>Painel da Ellen</h1><p class="sub" style="margin:0">volumes e raspadinhas</p></div>
+      <button class="btn ghost" id="out">Sair</button>
+    </div>
+
+    <div class="err hidden" id="err"></div>
+
+    <div class="tabs">
+      <button class="tab on" data-t="songs">🎵 Músicas</button>
+      <button class="tab" data-t="scr">✨ Raspadinhas</button>
+      <button class="tab" data-t="ph">💌 Frases</button>
+    </div>
+
+    <!-- MÚSICAS -->
+    <div id="t-songs">
+      <p class="sub" id="defInfo">Arraste o controle e solte para salvar. Ela ouve a mudança na hora, mesmo com a música tocando.</p>
+      <div id="songs"></div>
+    </div>
+
+    <!-- RASPADINHAS -->
+    <div id="t-scr" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 4px;font-size:1.05rem">⏳ Tempo para liberar nova frase</h3>
+        <p class="sub" style="margin:0 0 10px">Agora: <b id="cdNow" style="color:var(--gold)">8 h</b>. A mudança vale na hora, até para quem já está esperando.</p>
+        <div class="cdrow">
+          <input id="cdVal" type="number" inputmode="decimal" min="1" step="any" value="8">
+          <select id="cdUnit"><option value="60">horas</option><option value="1">minutos</option></select>
+          <button class="btn" id="cdSave">Salvar</button>
+        </div>
+        <div class="chips">
+          <button class="chip2" data-m="1">1 min (teste)</button><button class="chip2" data-m="60">1 h</button>
+          <button class="chip2" data-m="240">4 h</button><button class="chip2" data-m="480">8 h</button>
+          <button class="chip2" data-m="720">12 h</button><button class="chip2" data-m="1440">24 h</button>
+        </div>
+        <div class="msg" id="cdMsg"></div>
+      </div>
+      <div class="card big">
+        <div class="n" id="total">0</div>
+        <div class="l">vezes que ela raspou</div>
+        <div class="stats">
+          <div>última vez<b id="lastT">—</b></div>
+          <div>frases diferentes<b id="uniq">0</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <ul class="log" id="log"></ul>
+        <div class="msg" id="empty"></div>
+      </div>
+      <button class="btn ghost full" id="clear">Apagar histórico</button>
+    </div>
+
+    <!-- FRASES -->
+    <div id="t-ph" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:1.05rem">💌 Nova frase</h3>
+        <input id="pCat" list="cats" placeholder="categoria (ex.: Amor)" maxlength="24">
+        <datalist id="cats"><option value="Educar"><option value="Professora"><option value="Mulher"><option value="Aniversário"><option value="Amor"><option value="Amizade"></datalist>
+        <textarea id="pTxt" rows="4" maxlength="240" placeholder="Escreva a frase que vai aparecer na raspadinha…"></textarea>
+        <div class="meta2"><span id="pCount">0 / 240</span></div>
+        <button class="btn full" id="pAdd">Adicionar frase</button>
+        <div class="msg" id="pMsg"></div>
+      </div>
+      <p class="sub" id="pInfo">Frases novas entram na rodada de agora e só saem uma vez, como as outras.</p>
+      <div id="pList"></div>
+      <details class="card"><summary>Ver as frases originais</summary><div id="pBuiltin"></div></details>
+    </div>
+
+    <!-- AJUDA: regras do Firebase -->
+    <details class="card" id="rules">
+      <summary>Se aparecer "permissão negada"</summary>
+      <p class="sub">No Firebase → Realtime Database → <b>Regras</b>, acrescente estes dois blocos dentro de <code>"rules"</code> (mantendo o que já existe) e publique:</p>
+      <pre id="rulesTxt">"settings": { ".read": true, ".write": "auth != null" },
+"stats": {
+  ".read": "auth != null",
+  ".write": "auth != null",
+  "log": { "$id": { ".write": "!data.exists()", ".validate": "newData.hasChildren(['t','i','m'])" } }
+}</pre>
+    </details>
+  </section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+firebase.initializeApp({
+  apiKey: "AIzaSyCGdeekL6fkeUQcY8ZAm8uN6AMEbpkdhkg",
+  authDomain: "llen-17aae.firebaseapp.com",
+  databaseURL: "https://llen-17aae-default-rtdb.firebaseio.com",
+  projectId: "llen-17aae",
+  storageBucket: "llen-17aae.firebasestorage.app",
+  messagingSenderId: "456739884401",
+  appId: "1:456739884401:web:36432ba447f662b01dfad0"
+});
+const db = firebase.database(), auth = firebase.auth();
+
+// Se o painel não conseguir ler a lista do index.html (ex.: aberto direto do computador), liste aqui as músicas:
+const SONGS_MANUAL = [
+  // { src: "parabens.mp3", title: "Meus parabéns!" },
+];
+const key = src => src.replace(/[^a-zA-Z0-9]/g, '_');   // mesma regra usada no site
+let builtin = [], extras = {}, used = {}, vols = {}, defVol = .55, songs = [], listening = false, dragging = null, pv = null, pvSrc = null;
+
+/* ---------- login ---------- */
+const login = async () => {
+  $('lmsg').textContent = '';
+  try { await auth.signInWithEmailAndPassword($('email').value.trim(), $('pw').value); }
+  catch { $('lmsg').textContent = 'E-mail ou senha incorretos.'; }
+};
+$('go').onclick = login; $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+$('out').onclick = () => auth.signOut();
+auth.onAuthStateChanged(u => {
+  $('login').classList.toggle('hidden', !!u); $('panel').classList.toggle('hidden', !u);
+  if (u && !listening) { listening = true; start(); }
+});
+
+/* ---------- abas ---------- */
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('[id^="t-"]').forEach(x => x.classList.toggle('hidden', x.id !== 't-' + b.dataset.t));
+});
+
+function onErr(e) {
+  const denied = /permission/i.test(e && (e.code + e.message));
+  $('err').innerHTML = denied ? '🔒 O Firebase bloqueou esta leitura/gravação. Abra <b>"Se aparecer permissão negada"</b> lá embaixo e cole as regras.' : 'Erro: ' + (e && e.message);
+  $('err').classList.remove('hidden'); if (denied) $('rules').open = true;
+}
+
+async function start() {
+  await loadSongs(); buildSongs();
+  db.ref('settings/volumes').on('value', s => { vols = s.val() || {}; applyVols(); }, onErr);
+  db.ref('stats/log').on('value', renderLog, onErr);
+  db.ref('settings/phrases').on('value', s => { extras = s.val() || {}; renderPhrases(); }, onErr);
+  db.ref('settings/cooldownMin').on('value', s => { cdMin = typeof s.val() === 'number' ? s.val() : 480; showCd(); }, onErr);
+}
+
+/* ---------- tempo de espera ---------- */
+let cdMin = 480;
+const human = m => m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m / 60 + ' h');
+function showCd() {
+  $('cdNow').textContent = human(cdMin);
+  if (document.activeElement === $('cdVal')) return;
+  if (cdMin % 60 === 0) { $('cdVal').value = cdMin / 60; $('cdUnit').value = '60'; } else { $('cdVal').value = cdMin; $('cdUnit').value = '1'; }
+}
+async function saveCd(m) {
+  m = Math.round(m);
+  if (!(m >= 1 && m <= 10080)) { $('cdMsg').textContent = 'Use de 1 minuto até 7 dias.'; return; }
+  $('cdMsg').textContent = '';
+  try { await db.ref('settings/cooldownMin').set(m); $('cdMsg').style.color = '#8be3b5'; $('cdMsg').textContent = 'Salvo ✓'; setTimeout(() => { $('cdMsg').textContent = ''; $('cdMsg').style.color = ''; }, 1600); }
+  catch (e) { onErr(e); }
+}
+$('cdSave').onclick = () => saveCd(parseFloat($('cdVal').value) * parseFloat($('cdUnit').value));
+document.querySelectorAll('.chip2').forEach(b => b.onclick = () => saveCd(+b.dataset.m));
+
+/* ---------- músicas ---------- */
+async function loadSongs() {          // lê a lista direto do index.html, para não ter que repetir
+  try {
+    const t = await (await fetch('index.html', { cache: 'no-store' })).text();
+    const a = t.indexOf('const SONGS = ['), b = t.indexOf('\n];', a);
+    songs = t.slice(a, b).split('\n').filter(l => !l.trim().startsWith('//'))
+      .map(l => l.match(/src:\s*"([^"]+)"\s*,\s*title:\s*"([^"]*)"/)).filter(Boolean).map(m => ({ src: m[1], title: m[2] }));
+    const d = t.match(/const MUSIC_VOLUME\s*=\s*([\d.]+)/); if (d) defVol = parseFloat(d[1]);
+    const pa = t.indexOf('const PHRASES = ['), pb = t.indexOf('\n];', pa);
+    builtin = [...t.slice(pa, pb).matchAll(/\[\s*"([^"]+)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*\]/g)].map(m => ({ c: m[1], m: JSON.parse('"' + m[2] + '"') }));
+  } catch {}
+  if (!songs.length) songs = SONGS_MANUAL;
+  $('defInfo').textContent = songs.length
+    ? 'Arraste e solte para salvar. Ela ouve a mudança na hora, mesmo com a música tocando. Padrão: ' + Math.round(defVol * 100) + '%.'
+    : 'Não consegui ler a lista de músicas. Abra este painel pelo endereço do site (junto do index.html) ou preencha SONGS_MANUAL no código.';
+}
+function buildSongs() {
+  $('songs').innerHTML = '';
+  songs.forEach((s, i) => {
+    const d = document.createElement('div'); d.className = 'card song'; d.dataset.k = key(s.src);
+    d.innerHTML = `<div class="row"><button class="play" aria-label="Ouvir">▶</button>
+      <div><h3></h3><small></small></div></div>
+      <div class="vol"><input type="range" min="0" max="100" step="1"><span class="pct"></span></div>
+      <div class="meta"><span class="saved">salvo ✓</span><button class="link">voltar ao padrão</button></div>`;
+    d.querySelector('h3').textContent = s.title || s.src; d.querySelector('small').textContent = s.src;
+    const r = d.querySelector('input'), pct = d.querySelector('.pct'), pl = d.querySelector('.play');
+    r.oninput = () => { dragging = d.dataset.k; pct.textContent = r.value + '%'; if (pvSrc === s.src && pv) pv.volume = r.value / 100; };
+    r.onchange = async () => {          // soltou: salva
+      try { await db.ref('settings/volumes/' + d.dataset.k).set(r.value / 100); flash(d); } catch (e) { onErr(e); }
+      dragging = null;
+    };
+    d.querySelector('.link').onclick = async () => {
+      try { await db.ref('settings/volumes/' + d.dataset.k).remove(); flash(d); } catch (e) { onErr(e); }
+    };
+    pl.onclick = () => preview(s, r, pl);
+    $('songs').appendChild(d);
+  });
+  applyVols();
+}
+function applyVols() {
+  document.querySelectorAll('.song').forEach(d => {
+    if (dragging === d.dataset.k) return;
+    const v = typeof vols[d.dataset.k] === 'number' ? vols[d.dataset.k] : defVol, r = d.querySelector('input');
+    r.value = Math.round(v * 100); d.querySelector('.pct').textContent = r.value + '%';
+  });
+}
+function flash(d) { const s = d.querySelector('.saved'); s.classList.add('on'); setTimeout(() => s.classList.remove('on'), 1400); }
+function preview(s, r, pl) {            // ouvir a música aqui no painel, no volume do controle
+  document.querySelectorAll('.play').forEach(p => { if (p !== pl) { p.classList.remove('on'); p.textContent = '▶'; } });
+  if (pv && pvSrc === s.src && !pv.paused) { pv.pause(); pl.classList.remove('on'); pl.textContent = '▶'; return; }
+  if (pv) pv.pause();
+  pv = new Audio(encodeURI(s.src)); pvSrc = s.src; pv.volume = r.value / 100;
+  pv.onended = () => { pl.classList.remove('on'); pl.textContent = '▶'; };
+  pv.play().then(() => { pl.classList.add('on'); pl.textContent = '❚❚'; }).catch(() => onErr({ message: 'Não consegui tocar ' + s.src }));
+}
+
+/* ---------- raspadinhas ---------- */
+const fmt = t => new Date(t).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+function renderLog(snap) {
+  const arr = []; snap.forEach(c => { arr.push({ id: c.key, ...c.val() }); });
+  arr.sort((a, b) => b.t - a.t);
+  used = {}; arr.forEach(x => { used[x.m] = (used[x.m] || 0) + 1; }); renderPhrases();
+  $('total').textContent = arr.length;
+  $('uniq').textContent = new Set(arr.map(x => x.i)).size;
+  $('lastT').textContent = arr.length ? fmt(arr[0].t) : '—';
+  $('empty').textContent = arr.length ? '' : 'Ela ainda não raspou nenhuma frase.';
+  $('log').innerHTML = '';
+  arr.forEach((x, n) => {
+    const li = document.createElement('li');
+    li.innerHTML = '<div class="w"><span></span><span class="chip"></span></div><p></p>';
+    li.querySelector('span').textContent = '#' + (arr.length - n) + ' · ' + fmt(x.t);
+    li.querySelector('.chip').textContent = x.c || '';
+    li.querySelector('p').textContent = x.m || '';
+    $('log').appendChild(li);
+  });
+}
+/* ---------- frases ---------- */
+const usedTxt = m => used[m] ? 'já saiu ' + used[m] + '×' : 'ainda não saiu';
+function phItem(c, m, id) {
+  const d = document.createElement('div'); d.className = 'card ph';
+  d.innerHTML = '<div style="flex:1"><span class="chip"></span><p></p><span class="u"></span></div>' + (id ? '<button class="x" aria-label="Apagar">🗑</button>' : '');
+  d.querySelector('.chip').textContent = c; d.querySelector('p').textContent = m; d.querySelector('.u').textContent = usedTxt(m);
+  if (id) d.querySelector('.x').onclick = async () => {
+    if (!confirm('Apagar esta frase?')) return;
+    try { await db.ref('settings/phrases/' + id).remove(); } catch (e) { onErr(e); }
+  };
+  return d;
+}
+function renderPhrases() {
+  const ids = Object.keys(extras);
+  $('pList').innerHTML = ''; ids.slice().reverse().forEach(id => $('pList').appendChild(phItem(extras[id].c || 'Para você', extras[id].m, id)));
+  $('pInfo').textContent = (ids.length ? ids.length + ' frase(s) sua(s) + ' : '') + builtin.length + ' originais. Frases novas entram na rodada de agora e só saem uma vez, como as outras.';
+  $('pBuiltin').innerHTML = ''; builtin.forEach(p => { const d = phItem(p.c, p.m, null); d.className = 'ph'; $('pBuiltin').appendChild(d); });
+}
+$('pTxt').oninput = () => { $('pCount').textContent = $('pTxt').value.length + ' / 240'; };
+$('pAdd').onclick = async () => {
+  const m = $('pTxt').value.trim(), c = $('pCat').value.trim() || 'Para você';
+  if (m.length < 5) { $('pMsg').textContent = 'Escreva a frase primeiro.'; return; }
+  $('pMsg').textContent = '';
+  try {
+    await db.ref('settings/phrases').push({ c, m, t: Date.now() });
+    $('pTxt').value = ''; $('pCount').textContent = '0 / 240';
+    $('pMsg').style.color = '#8be3b5'; $('pMsg').textContent = 'Frase adicionada ✓'; setTimeout(() => { $('pMsg').textContent = ''; $('pMsg').style.color = ''; }, 1800);
+  } catch (e) { onErr(e); }
+};
+$('clear').onclick = async () => {
+  if (!confirm('Apagar todo o histórico de raspadas? Isso não muda o que ela vê no site.')) return;
+  try { await db.ref('stats/log').remove(); } catch (e) { onErr(e); }
+};
+</script>
+</body>
+</html>
