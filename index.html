@@ -667,6 +667,48 @@ header h1{background-image:linear-gradient(100deg,#ffe3c2,#ff9a3d,#ffe9c9,#ffe3c
 #authorLink{left:env(safe-area-inset-left,0px);bottom:env(safe-area-inset-bottom,0px);transform:none;width:72px;height:72px;
   min-width:0;min-height:0;opacity:0;padding:0}
 #authorLink::before{display:none}
+
+/* ===== Diário em tons quentes (terracota/vinho) ===== */
+:root{--ink:#21100c;--ink2:#34190f;--muted:#d0ad98}
+body{color:#fbeee4;background:radial-gradient(1200px 600px at 50% -10%,#6e3014 0%,var(--ink) 60%) fixed}
+.aurora i:nth-child(2){background:radial-gradient(circle,rgba(210,80,40,.4),transparent 65%)}
+.veil::before{background:linear-gradient(135deg,#6a3118,#33160d)}
+.veil::after{background:linear-gradient(225deg,#8a4320,#33160d)}
+.pill{background:rgba(52,24,14,.86);border-color:rgba(255,196,138,.25)}
+#lbBack{background:rgba(52,24,14,.82)}
+.bar .btn{background:rgba(52,24,14,.9)}
+.card.ghost{background:linear-gradient(160deg,#4a2414,#2a120a);color:#ebd6c6}
+.gh{color:#d9b8a2}
+.sheet{border-color:#7a4a30}
+.item.sealed::after{background:#a0674a}
+.ring{background:conic-gradient(#ff8a3d,#ffc48a,#ffb347,#ff8a3d)}
+#pFill{background:linear-gradient(90deg,#ff8a3d,#ffc48a)}
+/* ===== Player pequeno, embaixo, e topo mais livre ===== */
+#player{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));justify-content:flex-start;padding:0 0 0 12px}
+.pill{max-width:calc(100vw - 104px);padding:3px 4px}
+#player #pPlay{width:36px;height:36px;min-width:36px}
+#player button{min-width:26px;min-height:36px;font-size:1.15rem;padding:0 2px}
+#pIcon{font-size:.7rem}
+.pinfo{width:clamp(70px,30vw,150px);margin:0 6px}
+#pTitle{font-size:.76rem}
+.pbar{margin-top:3px}
+.note{animation:noteup 3s ease-out forwards}
+@keyframes noteup{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:.9}
+  100%{opacity:0;transform:translate(calc(-50% + var(--x)),-70px) scale(1.1) rotate(-25deg)}}
+.bar{bottom:calc(66px + env(safe-area-inset-bottom))}
+header::before{top:8px}
+header{padding-top:100px}
+@media (max-width:640px){header{padding-top:92px}}
+#cakeSec{padding-top:14px}
+/* ===== Player ainda menor ===== */
+#pPrev{display:none}
+.pill{padding:2px 3px;border-radius:999px}
+#player #pPlay{width:30px;height:30px;min-width:30px}
+#pIcon{font-size:.6rem}
+#player button{min-width:24px;min-height:30px;font-size:1rem}
+.pinfo{width:clamp(56px,24vw,110px);margin:0 4px 0 5px}
+#pTitle{font-size:.68rem;line-height:1.2}
+.pbar{height:2px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -851,6 +893,12 @@ const HOLD_MS     = 1400;        // tempo segurando, em milissegundos
 // Só funciona para quem entrou no modo autor (e-mail e senha da conta).
 const ENABLE_EDIT = true;
 
+// >>> EFEITOS EXTRAS (true liga, false desliga) <<<
+const FX = {
+  shooting: false,   // estrela cadente atravessando a tela
+  tapBurst: false    // explosão de brilhos a cada toque na tela
+};
+
 // >>> TECLADO INTUITIVO <<<
 // Dica discreta: ao tocar no número certo da vez, a tecla ganha um leve brilho quente (nada nas outras).
 // Deixe "" (vazio) para desligar a dica e ficar como um teclado normal.
@@ -885,7 +933,7 @@ const GHOSTS = [{ pos: 2 }, { pos: 4 }, { pos: 7 }];
 const SONGS = [
   { src: "parabens.mp3", title: "Meus parabéns!" },
   { src: "Pose.mp3", title: "Pose - Eng. do Hawaii" },
-  { src: "PorQueEuNaoEstaria.mpeg", title: "Why wouldn't I be?" },
+  { src: "PorQueEuNaoEstaria.mpeg", title: "Why wouldn't I be" },
   // { src: "musicas/01-exemplo.mp3", title: "Nome da música" },
   // { src: "musicas/02-outra.mp3",   title: "Outra música" },
 ];
@@ -1441,7 +1489,7 @@ function burst(x, y, n) {   // explosão de brilhos
     document.body.appendChild(sp); setTimeout(() => sp.remove(), 1200);
   }
 }
-addEventListener('pointerup', e => { if (!e.target.closest('button,input,textarea,.sheet,.modal,.w,.ph')) burst(e.clientX, e.clientY, 9); });
+addEventListener('pointerup', e => { if (FX.tapBurst && !e.target.closest('button,input,textarea,.sheet,.modal,.w,.ph')) burst(e.clientX, e.clientY, 9); });
 
 (function ambient() {   // orbes de luz subindo e corações/pétalas caindo
   if (reduceMotion) return;
@@ -1454,7 +1502,7 @@ addEventListener('pointerup', e => { if (!e.target.closest('button,input,textare
   const mk = init => { const orb = Math.random() < .6;
     return { orb, x: rnd(0, W), y: init ? rnd(0, H) : (orb ? H + 40 : -30), r: orb ? rnd(6, 26) : rnd(9, 17),
       v: rnd(8, 26) * (orb ? -1 : 1), sw: rnd(.3, 1), ph: rnd(0, 6.28), a: rnd(.1, .24), c: pick(TINTS), g: pick(SHAPES) }; };
-  const P = Array.from({ length: Math.round(Math.min(W < 640 ? 20 : 34, W / 16)) }, () => mk(true));
+  const P = Array.from({ length: Math.round(Math.min(W < 640 ? 11 : 18, W / 24)) }, () => mk(true));
   let t0 = 0;
   (function f(t) {
     requestAnimationFrame(f);
@@ -1476,6 +1524,7 @@ addEventListener('pointerup', e => { if (!e.target.closest('button,input,textare
     });
   })(0);
   (function shooting() {   // estrela cadente em intervalos aleatórios
+    if (!FX.shooting) return;
     setTimeout(() => {
       if (!document.hidden) {
         const el = document.createElement('i'); el.className = 'shoot';
@@ -1911,13 +1960,13 @@ function cakeInit() {
   const C = ['#ff6b81', '#ffb36b', '#a58bff', '#7fd6c2', '#ffd27a', '#ff8aa0'];
   (function next() {
     setTimeout(() => {
-      if (!document.hidden && !$('app').classList.contains('hidden') && document.querySelectorAll('.balloon').length < 4) {
+      if (!document.hidden && !$('app').classList.contains('hidden') && document.querySelectorAll('.balloon').length < 3) {
         const b = document.createElement('i'), sz = rnd(34, 56); b.className = 'balloon';
         b.style.cssText = `left:${rnd(4, 90)}vw;width:${sz}px;height:${sz * 1.2}px;--c:${pick(C)};animation-duration:${rnd(16, 26)}s,${rnd(3, 5)}s`;
         document.body.appendChild(b); setTimeout(() => b.remove(), 27000);
       }
       next();
-    }, rnd(3500, 8000));
+    }, rnd(6500, 12000));
   })();
 })();
 
