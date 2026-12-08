@@ -760,6 +760,23 @@ footer.go .hbl{animation:hbin .8s cubic-bezier(.3,1.6,.5,1) forwards,hbwave 2.6s
 .fw-spark{position:absolute;left:var(--x);top:var(--y);color:#ffc48a;font-size:1.1rem;animation:twinkle 3s ease-in-out infinite;animation-delay:var(--d)}
 #fwCv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 @media (prefers-reduced-motion:reduce){.hbl{opacity:1;transform:none;animation:none!important}.fw-row{animation:none}}
+/* ===== Efeitos de aniversário no topo + botão de tela cheia ===== */
+.hdr-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+header>.hdr-fx{animation:none}
+.strm{position:absolute;top:34px;width:34px;height:190px;transform-origin:50% 0;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));
+  animation:strm 4.5s ease-in-out infinite alternate}
+.strm.a{left:3%}.strm.b{left:9%;height:140px;animation-delay:-1.4s}
+.strm.c{right:9%;height:150px;animation-delay:-2.2s}.strm.d{right:3%;animation-delay:-.8s}
+@keyframes strm{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.cf{position:absolute;top:-14px;left:var(--x);width:7px;height:12px;border-radius:2px;background:var(--c);opacity:.9;
+  animation:cfall var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes cfall{0%{transform:translateY(0) rotate(0)}85%{opacity:.9}100%{transform:translateY(380px) rotate(560deg);opacity:0}}
+.paper{position:fixed;z-index:44;pointer-events:none;border-radius:2px}
+#fsBtn{position:fixed;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));z-index:6;
+  width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;color:#ffc48a;cursor:pointer;
+  background:linear-gradient(145deg,rgba(78,36,18,.9),rgba(38,16,9,.92));border:1px solid rgba(255,196,138,.38);
+  box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 14px rgba(255,138,61,.25)}
+@media (prefers-reduced-motion:reduce){.strm,.cf{animation:none}.cf{display:none}}
 </style>
 </head>
 <body>
@@ -834,11 +851,15 @@ footer.go .hbl{animation:hbin .8s cubic-bezier(.3,1.6,.5,1) forwards,hbwave 2.6s
     <button class="btn ghost hidden" id="logout">Sair do modo autor</button></div>
   <header>
     <div class="halo" aria-hidden="true"></div>
+    <div class="hdr-fx" aria-hidden="true">
+      <svg class="strm a" viewBox="0 0 40 200"><path d="M20 0C4 24 36 44 20 68S4 112 20 136S36 176 20 198" stroke="#ff8a3d" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+      <svg class="strm b" viewBox="0 0 40 200"><path d="M20 0C4 24 36 44 20 68S4 112 20 136S36 176 20 198" stroke="#ffc247" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+      <svg class="strm c" viewBox="0 0 40 200"><path d="M20 0C4 24 36 44 20 68S4 112 20 136S36 176 20 198" stroke="#7fd6c2" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+      <svg class="strm d" viewBox="0 0 40 200"><path d="M20 0C4 24 36 44 20 68S4 112 20 136S36 176 20 198" stroke="#ff6b81" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+    </div>
     <p class="bday"><span>✦</span> Feliz aniversário, <span>✦</span></p>
     <h1>Ellen</h1>
     <div class="orn" aria-hidden="true"><i></i><b>♥</b><i></i></div>
-    <p id="count"></p>
-    <div class="scrollhint" aria-hidden="true">role para reviver ⌄</div>
   </header>
 
   <section id="cakeSec" data-mode="ready">
@@ -887,6 +908,7 @@ footer.go .hbl{animation:hbin .8s cubic-bezier(.3,1.6,.5,1) forwards,hbwave 2.6s
     <div class="fw-row" aria-hidden="true">🎈 🎂 🎉</div>
     <div class="fw-text" id="hb" role="img" aria-label="Feliz aniversário!"></div>
   </footer>
+  <button id="fsBtn" aria-label="Tela cheia"></button>
   <div id="player" class="hidden"><div class="pill">
     <button id="pPrev" aria-label="Música anterior">‹</button>
     <button id="pPlay" aria-label="Tocar ou pausar"><span class="ring"></span><span id="pIcon">▶</span></button>
@@ -1335,7 +1357,7 @@ function startApp() {
   rain.stop();
   $('lock').classList.add('hidden');
   $('app').classList.remove('hidden');
-  scrollTo(0, 0); celebrate(); progress(); player.show(); cakeInit();
+  scrollTo(0, 0); celebrate(); progress(); player.show(); cakeInit(); setTimeout(cannon, 900);
   $('fab').classList.toggle('hidden', !isAuthor);
   $('logout').classList.toggle('hidden', !isAuthor);
   $('chgPass').classList.toggle('hidden', !isAuthor);
@@ -1354,8 +1376,6 @@ function startApp() {
 function render() {
   const tl = $('timeline');
   tl.innerHTML = '';
-  $('count').textContent = entries.length
-    ? entries.length + (entries.length === 1 ? ' lembrança guardada' : ' lembranças guardadas') : '';
   if (!entries.length) {
     const d = document.createElement('div');
     d.className = 'empty';
@@ -2230,6 +2250,58 @@ const FULLSCREEN = true;
     try { const p = req.call(el, { navigationUI: 'hide' }); if (p && p.then) p.then(stop).catch(() => {}); else stop(); } catch {}
   }
   evs.forEach(ev => addEventListener(ev, go, true));
+})();
+
+/* ---------- Efeitos de aniversário no topo: confete caindo + canhão de confete ---------- */
+function popSound() {                               // "pop" de bombinha de festa
+  const c = sfxCtx(); if (!c) return;
+  const t = c.currentTime, n = c.createBufferSource(); n.buffer = noiseBuf(c, .15);
+  const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1200;
+  const g = c.createGain(); g.gain.setValueAtTime(SFX_VOLUME * .5, t); g.gain.exponentialRampToValueAtTime(.0001, t + .14);
+  n.connect(hp); hp.connect(g); g.connect(c.destination); n.start(t);
+  const o = c.createOscillator(), og = c.createGain(); o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(60, t + .12);
+  og.gain.setValueAtTime(SFX_VOLUME * .4, t); og.gain.exponentialRampToValueAtTime(.0001, t + .14);
+  o.connect(og); og.connect(c.destination); o.start(t); o.stop(t + .15);
+}
+function cannon() {                                 // estouro de confete saindo do nome
+  popSound(); if (reduceMotion) return;
+  const h = document.querySelector('#app header h1'); if (!h) return;
+  const r = h.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+  const C = ['#ff8a3d', '#ffc247', '#ff6b81', '#7fd6c2', '#a58bff', '#fff3c4'];
+  for (let i = 0; i < 48; i++) {
+    const el = document.createElement('i'); el.className = 'paper';
+    el.style.cssText = `left:${x0}px;top:${y0}px;background:${pick(C)};width:${rnd(6, 10)}px;height:${rnd(9, 16)}px`;
+    document.body.appendChild(el);
+    const a = rnd(-Math.PI * .95, -Math.PI * .05), sp = rnd(150, 420), dx = Math.cos(a) * sp, dy = Math.sin(a) * sp, rot = rnd(-720, 720);
+    el.animate([
+      { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+      { transform: `translate(${dx * .6}px,${dy * .8}px) rotate(${rot * .5}deg)`, opacity: 1, offset: .4 },
+      { transform: `translate(${dx}px,${dy + 520}px) rotate(${rot}deg)`, opacity: 0 }
+    ], { duration: rnd(1600, 2600), easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => el.remove();
+  }
+}
+(() => {
+  const box = document.querySelector('.hdr-fx'), h = document.querySelector('#app header h1');
+  if (h) { h.style.cursor = 'pointer'; h.addEventListener('click', cannon); }   // tocar no nome solta o confete
+  if (!box || reduceMotion) return;
+  const C = ['#ff8a3d', '#ffc247', '#ff6b81', '#7fd6c2', '#a58bff', '#ffe3a8'];
+  for (let i = 0; i < 18; i++) {
+    const c = document.createElement('i'); c.className = 'cf';
+    c.style.cssText = `--x:${rnd(2, 96)}%;--c:${pick(C)};--t:${rnd(6, 11)}s;--d:${-rnd(0, 10)}s`; box.appendChild(c);
+  }
+})();
+
+/* ---------- Botão de tela cheia (entrar / sair) ---------- */
+(() => {
+  const el = document.documentElement, enter = el.requestFullscreen || el.webkitRequestFullscreen,
+        exit = document.exitFullscreen || document.webkitExitFullscreen, b = $('fsBtn');
+  if (!enter || !exit) { b.remove(); return; }       // iPhone/Safari: não existe tela cheia por site
+  const isFS = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const ON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  const OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const upd = () => { b.innerHTML = isFS() ? ON : OFF; b.setAttribute('aria-label', isFS() ? 'Sair da tela cheia' : 'Entrar em tela cheia'); };
+  b.onclick = () => { try { isFS() ? exit.call(document) : enter.call(el, { navigationUI: 'hide' }); } catch {} };
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, upd)); upd();
 })();
 </script>
 </body>
