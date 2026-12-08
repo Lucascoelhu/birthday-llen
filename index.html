@@ -719,6 +719,29 @@ header{padding-top:100px}
 #player.title .pinfo{display:block}
 #pTitle{font-size:.66rem}
 .pbar{display:none}
+/* ===== Player bonito: lado direito, centralizado na vertical; título expande e encolhe ===== */
+#player{top:50%;bottom:auto;left:auto;right:max(8px,env(safe-area-inset-right));transform:translateY(-50%);
+  width:auto;padding:0;justify-content:flex-end}
+.pill{max-width:calc(100vw - 20px);padding:4px;gap:0;
+  background:linear-gradient(145deg,rgba(78,36,18,.9),rgba(38,16,9,.92));border:1px solid rgba(255,196,138,.38);
+  box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 18px rgba(255,138,61,.28)}
+#player #pPlay{width:34px;height:34px;min-width:34px;order:1}
+#pPlay::before{content:"";position:absolute;inset:5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffd9a8,#f26a1b 75%);box-shadow:0 0 10px rgba(255,138,61,.6)}
+#pIcon{position:relative;color:#3a1a0c;font-size:.62rem}
+#player #pNext{order:2;min-width:24px;min-height:34px;color:#ffc48a}
+.pinfo{order:-2;display:block;overflow:hidden;width:auto;max-width:0;margin:0;opacity:0;
+  transition:max-width .7s cubic-bezier(.22,1,.36,1),opacity .45s,margin .7s cubic-bezier(.22,1,.36,1)}
+#player.title .pinfo{max-width:170px;opacity:1;margin:0 8px 0 8px}
+#pTitle{display:block;font-size:.74rem;color:#ffe9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq{order:-1;display:flex;align-items:flex-end;gap:2px;height:14px;margin:0 7px 0 2px;opacity:0;transition:opacity .4s}
+#player.on .eq{opacity:1}
+.eq i{width:3px;height:4px;border-radius:2px;background:linear-gradient(#ffd9a8,#ff8a3d);animation:eqb .9s ease-in-out infinite alternate;animation-play-state:paused}
+#player.on .eq i{animation-play-state:running}
+.eq i:nth-child(2){animation-delay:-.3s;animation-duration:.7s}
+.eq i:nth-child(3){animation-delay:-.6s;animation-duration:1.1s}
+@keyframes eqb{from{height:3px}to{height:14px}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none;height:8px}.pinfo{transition:none}}
 </style>
 </head>
 <body>
@@ -843,6 +866,7 @@ header{padding-top:100px}
     <button id="pPrev" aria-label="Música anterior">‹</button>
     <button id="pPlay" aria-label="Tocar ou pausar"><span class="ring"></span><span id="pIcon">▶</span></button>
     <div class="pinfo"><span id="pTitle"></span><div class="pbar"><i id="pFill"></i></div></div>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
     <button id="pNext" aria-label="Próxima música">›</button>
   </div></div>
   <button id="fab" class="hidden" aria-label="Nova lembrança">+</button>
@@ -2086,11 +2110,13 @@ function flyPlane() {
 }
 armIdle();      // começa a contar o tempo parada
 
-// o nome da música aparece por ~3,5 s quando ela troca (o player fica só com o botão redondo)
+// Título do player: aparece (expande para a esquerda) por ~4 s quando a música começa ou troca, e depois encolhe
 (() => {
-  let tt; const pl = $('player'), t = $('pTitle');
-  new MutationObserver(() => { pl.classList.add('title'); clearTimeout(tt); tt = setTimeout(() => pl.classList.remove('title'), 3500); })
-    .observe(t, { childList: true, characterData: true, subtree: true });
+  let tt, shown = ''; const pl = $('player'), t = $('pTitle');
+  const showTitle = () => { shown = t.textContent; pl.classList.add('title'); clearTimeout(tt); tt = setTimeout(() => pl.classList.remove('title'), 4000); };
+  new MutationObserver(showTitle).observe(t, { childList: true, characterData: true, subtree: true });   // trocou de música
+  new MutationObserver(() => { if (pl.classList.contains('on') && t.textContent !== shown) showTitle(); })      // começou a tocar
+    .observe(pl, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 </body>
