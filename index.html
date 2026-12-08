@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b1530">
+<meta name="theme-color" content="#ffcf9e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -990,7 +992,7 @@ const GHOSTS = [{ pos: 2 }, { pos: 4 }, { pos: 7 }];
 const SONGS = [
   { src: "parabens.mp3", title: "Meus parabéns!" },
   { src: "Pose.mp3", title: "Pose - Eng. do Hawaii" },
-  { src: "Red Hot Chili Peppers - Californication.mp3", title: "Californication" },
+  { src: "Californication.mp3", title: "Californication" },
   { src: "PorQueEuNaoEstaria.mpeg", title: "Why wouldn't I be" },
   // { src: "musicas/01-exemplo.mp3", title: "Nome da música" },
   // { src: "musicas/02-outra.mp3",   title: "Outra música" },
@@ -2212,6 +2214,23 @@ new IntersectionObserver(es => es.forEach(e => {   // chegou no final: letras en
   if (e.isIntersecting) { $('endCard').classList.add('go'); fireworks(); }
 }), { threshold: .6 }).observe($('endCard'));
 $('hb').addEventListener('click', fireworks);       // tocar nas letras solta os fogos de novo
+
+/* ---------- Tela cheia ---------- */
+// >>> TELA CHEIA: para desligar, mude FULLSCREEN para false <<<
+// Os navegadores só liberam tela cheia depois de um toque, então ela entra no PRIMEIRO toque na tela.
+// (No iPhone o Safari não permite: lá vale "Adicionar à Tela de Início", que abre sem barras.)
+const FULLSCREEN = true;
+(() => {
+  const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!FULLSCREEN || !req) return;
+  const evs = ['click', 'touchend', 'keydown'];
+  const stop = () => evs.forEach(ev => removeEventListener(ev, go, true));
+  function go() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) { stop(); return; }
+    try { const p = req.call(el, { navigationUI: 'hide' }); if (p && p.then) p.then(stop).catch(() => {}); else stop(); } catch {}
+  }
+  evs.forEach(ev => addEventListener(ev, go, true));
+})();
 </script>
 </body>
 </html>
