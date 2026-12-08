@@ -709,6 +709,16 @@ header{padding-top:100px}
 .pinfo{width:clamp(56px,24vw,110px);margin:0 4px 0 5px}
 #pTitle{font-size:.68rem;line-height:1.2}
 .pbar{height:2px;margin-top:2px}
+/* ===== Player mínimo: só o botão redondo (+ próxima); o nome aparece por instantes ao trocar de música ===== */
+.pill{padding:2px;gap:0}
+#player #pPlay{width:28px;height:28px;min-width:28px}
+#pIcon{font-size:.55rem}
+.ring{-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%)}
+#player button{min-width:22px;min-height:28px;font-size:.95rem;padding:0 1px}
+.pinfo{display:none;width:clamp(70px,32vw,130px);margin:0 4px}
+#player.title .pinfo{display:block}
+#pTitle{font-size:.66rem}
+.pbar{display:none}
 </style>
 </head>
 <body>
@@ -828,7 +838,7 @@ header{padding-top:100px}
     <p class="cd" id="cd"></p>
   </section>
   <section id="timeline" aria-label="Linha do tempo"></section>
-  <footer>Feliz aniversário!</small></footer>
+  <footer>E a história continua…<small>Escrito com carinho, só pra você.</small></footer>
   <div id="player" class="hidden"><div class="pill">
     <button id="pPrev" aria-label="Música anterior">‹</button>
     <button id="pPlay" aria-label="Tocar ou pausar"><span class="ring"></span><span id="pIcon">▶</span></button>
@@ -2074,6 +2084,13 @@ function flyPlane() {
   p.addEventListener('animationend', e => { if (e.target !== p) return; p.remove(); planeBusy = false; armIdle(); });
 }
 armIdle();      // começa a contar o tempo parada
+
+// o nome da música aparece por ~3,5 s quando ela troca (o player fica só com o botão redondo)
+(() => {
+  let tt; const pl = $('player'), t = $('pTitle');
+  new MutationObserver(() => { pl.classList.add('title'); clearTimeout(tt); tt = setTimeout(() => pl.classList.remove('title'), 3500); })
+    .observe(t, { childList: true, characterData: true, subtree: true });
+})();
 </script>
 </body>
 </html>
