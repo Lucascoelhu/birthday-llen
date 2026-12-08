@@ -777,6 +777,21 @@ header>.hdr-fx{animation:none}
   background:linear-gradient(145deg,rgba(78,36,18,.9),rgba(38,16,9,.92));border:1px solid rgba(255,196,138,.38);
   box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 14px rgba(255,138,61,.25)}
 @media (prefers-reduced-motion:reduce){.strm,.cf{animation:none}.cf{display:none}}
+/* ===== Presente embrulhado mais bonito (caixa com tampa, fita creme e laço) ===== */
+#lock .pp{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 300%22%3E%3Cdefs%3E%3ClinearGradient id=%22f%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffa552%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ec6a1a%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22s%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23d9560f%22/%3E%3Cstop offset=%221%22 stop-color=%22%23a63d0a%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22l%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffc283%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f58a30%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22ls%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23e8721f%22/%3E%3Cstop offset=%221%22 stop-color=%22%23bf4a0e%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22t%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffd09a%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ffa957%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22sh%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%237a2a00%22 stop-opacity=%22.38%22/%3E%3Cstop offset=%221%22 stop-color=%22%237a2a00%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3Cpattern id=%22d%22 width=%2222%22 height=%2222%22 patternUnits=%22userSpaceOnUse%22%3E%3Ccircle cx=%226%22 cy=%226%22 r=%222.4%22 fill=%22%23fff1d6%22/%3E%3Ccircle cx=%2217%22 cy=%2217%22 r=%221.6%22 fill=%22%23fff1d6%22 opacity=%22.7%22/%3E%3C/pattern%3E%3C/defs%3E%3Cpolygon points=%2240,130 200,130 200,270 40,270%22 fill=%22url(%23f)%22/%3E%3Cpolygon points=%2240,130 200,130 200,270 40,270%22 fill=%22url(%23d)%22 opacity=%22.85%22/%3E%3Cpolygon points=%22200,130 255,95 255,235 200,270%22 fill=%22url(%23s)%22/%3E%3Cpolygon points=%22200,130 255,95 255,235 200,270%22 fill=%22url(%23d)%22 opacity=%22.4%22/%3E%3Cpolygon points=%2240,138 200,138 200,164 40,164%22 fill=%22url(%23sh)%22/%3E%3Cpolygon points=%22200,138 255,103 255,128 200,163%22 fill=%22url(%23sh)%22/%3E%3Cpolygon points=%2258,160 86,160 66,266 42,266%22 fill=%22%23fff%22 opacity=%22.13%22/%3E%3Cpolygon points=%2234,100 206,100 206,138 34,138%22 fill=%22url(%23l)%22/%3E%3Cpolygon points=%2234,100 206,100 206,138 34,138%22 fill=%22url(%23d)%22 opacity=%22.7%22/%3E%3Cpolygon points=%22206,100 261,65 261,103 206,138%22 fill=%22url(%23ls)%22/%3E%3Cpolygon points=%2234,100 206,100 261,65 89,65%22 fill=%22url(%23t)%22/%3E%3Cpolygon points=%2234,100 206,100 261,65 89,65%22 fill=%22url(%23d)%22 opacity=%22.5%22/%3E%3Cpath d=%22M34 100H206L261 65%22 fill=%22none%22 stroke=%22%23fff4dc%22 stroke-width=%222%22 opacity=%22.75%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat;box-shadow:none;border-radius:0}
+#lock .gift{width:min(50vw,190px);--gold:linear-gradient(90deg,#f3cf80,#fff4d6 50%,#f3cf80)}
+#lock.pass-ok .gift{width:min(72vw,290px)}
+#lock .pband.v{left:34%;width:12%;top:33%;bottom:10%;border-radius:2px;box-shadow:0 0 0 1px rgba(160,100,20,.25),0 2px 6px rgba(0,0,0,.3)}
+#lock .pband.h{display:none}
+#lock .bow{left:31%;top:11%;width:38%}
+#lock .bow i{border-color:#ffe3a8;background:rgba(255,227,168,.38)}
+#lock .bow u{background:#f6c76a}
+#lock .bow b{background:linear-gradient(145deg,#fff6dc,#e8a93c)}
+#lock .glock{top:19%}
+.gspark{position:absolute;z-index:5;left:var(--x);top:var(--y);color:#f59e0b;font-size:15px;font-style:normal;pointer-events:none;
+  animation:twinkle 2.6s ease-in-out infinite;animation-delay:var(--d);transition:opacity .4s}
+.gift.torn .gspark,.gift.untied .gspark{opacity:0;animation:none}
+#lock .gift::after{left:10%;right:2%;bottom:-6px}
 </style>
 </head>
 <body>
@@ -823,6 +838,8 @@ header>.hdr-fx{animation:none}
     <div class="glid" id="glid"></div>
     <div class="paper" id="paper"><div class="pp pl"></div><div class="pp pr"></div></div>
     <div class="pband v"></div><div class="pband h"></div>
+    <i class="gspark" style="--x:-4%;--y:22%;--d:0s" aria-hidden="true">✦</i><i class="gspark" style="--x:94%;--y:10%;--d:-1s" aria-hidden="true">✧</i>
+    <i class="gspark" style="--x:90%;--y:62%;--d:-1.8s" aria-hidden="true">✦</i><i class="gspark" style="--x:0%;--y:72%;--d:-.6s" aria-hidden="true">✧</i>
     <span class="glock" id="glock" aria-hidden="true">🔒</span>
     <button class="bow" id="bow" aria-label="Laço (trancado)"><i></i><i></i><u></u><u></u><b></b></button>
   </div>
